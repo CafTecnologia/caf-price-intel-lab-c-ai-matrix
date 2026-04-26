@@ -1,10 +1,11 @@
 # CAF Price Intelligence Lab
 
-Este repositorio es un laboratorio del producto unico **CAF Price Intelligence**.
+Laboratorio **C** del producto unico **CAF Price Intelligence**.
 
 ## Identidad
 
-- Nombre actual: `caf-price-intel-lab-ai-matrix`
+- Letra: **C**
+- Nombre actual: `caf-price-intel-lab-c-ai-matrix`
 - Proyecto original: `ai-market-matrix`
 - Rol: Prototipo experimental de IA y matriz de mercado.
 - Madurez: Baja / laboratorio temprano
