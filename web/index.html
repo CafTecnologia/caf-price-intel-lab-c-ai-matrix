@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Market Matrix</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="/static/mark.svg" alt="" class="brand-mark" />
+        <div>
+          <h1>AI Market Matrix</h1>
+          <p>Documentos a matriz comercial normalizada</p>
+        </div>
+      </div>
+      <div class="topbar-status">
+        <div class="status-pill" id="healthStatus">SQLite local</div>
+        <div class="status-pill status-pill-muted" id="defaultProviderStatus">Default: demo</div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="workspace-panel">
+        <div class="panel-block">
+          <div class="block-head">
+            <h2>Nuevo proyecto</h2>
+          </div>
+
+          <form id="projectForm" class="stack-form">
+            <div class="field">
+              <label for="projectNameInput">Nombre del proyecto</label>
+              <input id="projectNameInput" name="project_name" type="text" placeholder="Ej. Mercado herramientas HVAC abril" />
+            </div>
+
+            <div class="field">
+              <label for="fileInput">Archivo</label>
+              <input id="fileInput" name="file" type="file" accept=".xlsx,.xls,.xlsm,.csv,.tsv,.docx,.pdf,.txt,.md" required />
+            </div>
+
+            <div class="field">
+              <label for="providerSelect">Proveedor IA</label>
+              <select id="providerSelect" name="provider"></select>
+            </div>
+
+            <button id="processButton" class="primary-button" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Procesar proyecto
+            </button>
+          </form>
+
+          <div id="projectMessage" class="message" hidden></div>
+        </div>
+
+        <div class="panel-block">
+          <div class="block-head block-head-wide">
+            <div>
+              <h2>Configuracion IA</h2>
+              <p class="block-copy">Guarda API keys, modelo por defecto y prueba la conexion real antes de procesar.</p>
+            </div>
+          </div>
+
+          <div class="tabs" id="configTabs" role="tablist" aria-label="Proveedores IA"></div>
+
+          <form id="configForm" class="stack-form">
+            <div class="field">
+              <label for="configApiKey">API key</label>
+              <input id="configApiKey" type="password" autocomplete="off" placeholder="Pega aqui la API key" />
+            </div>
+
+            <div class="field">
+              <label for="configModel">Modelo</label>
+              <select id="configModel"></select>
+            </div>
+
+            <div class="field">
+              <label for="configBaseUrl">Base URL</label>
+              <input id="configBaseUrl" type="text" />
+            </div>
+
+            <label class="toggle-row" id="webSearchRow" hidden>
+              <input id="configWebSearch" type="checkbox" />
+              <span>Activar web search cuando el proveedor lo soporte</span>
+            </label>
+
+            <label class="toggle-row">
+              <input id="configSetDefault" type="checkbox" />
+              <span>Usar este proveedor por defecto en proyectos nuevos</span>
+            </label>
+
+            <div class="config-note" id="configNote"></div>
+
+            <div class="button-row">
+              <button id="testConfigButton" class="secondary-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-4.18C14.4 2.84 13.3 2 12 2S9.6 2.84 9.18 4H5a2 2 0 0 0-2 2v3h18V6a2 2 0 0 0-2-2zm0 7H5v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7zm-7 7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                Probar conexion
+              </button>
+              <button id="saveConfigButton" class="primary-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H5a2 2 0 0 0-2 2v14h18V7zm-5 14a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM6 8V5h8v3z"/></svg>
+                Guardar configuracion
+              </button>
+            </div>
+          </form>
+
+          <div id="configMessage" class="message" hidden></div>
+        </div>
+      </section>
+
+      <section class="history-panel">
+        <div class="panel-title">
+          <h2>Proyectos</h2>
+          <button id="refreshButton" class="icon-button" type="button" title="Actualizar proyectos" aria-label="Actualizar proyectos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 6.3A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.2L13 11h8V3z"/></svg>
+          </button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <section class="result-panel">
+        <div class="result-head">
+          <div>
+            <h2 id="resultTitle">Tabla del proyecto</h2>
+            <p id="resultMeta">Sin proyecto cargado</p>
+          </div>
+          <a id="exportButton" class="secondary-button disabled" href="#" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM13 4h-2v8H8l4 4 4-4h-3V4z"/></svg>
+            Excel
+          </a>
+        </div>
+        <div id="warnings" class="warnings" hidden></div>
+        <div class="table-shell">
+          <table id="resultTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

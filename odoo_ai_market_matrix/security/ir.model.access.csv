@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_market_matrix_job_user,ai.market.matrix.job.user,model_ai_market_matrix_job,base.group_user,1,1,1,1
+access_ai_market_matrix_line_user,ai.market.matrix.line.user,model_ai_market_matrix_line,base.group_user,1,1,1,1

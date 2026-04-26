@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ai_market_matrix_job_list" model="ir.ui.view">
+        <field name="name">ai.market.matrix.job.list</field>
+        <field name="model">ai.market.matrix.job</field>
+        <field name="arch" type="xml">
+            <list string="AI Market Matrix">
+                <field name="name"/>
+                <field name="provider"/>
+                <field name="state"/>
+                <field name="external_job_id"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ai_market_matrix_job_form" model="ir.ui.view">
+        <field name="name">ai.market.matrix.job.form</field>
+        <field name="model">ai.market.matrix.job</field>
+        <field name="arch" type="xml">
+            <form string="AI Market Matrix">
+                <header>
+                    <button name="action_process" type="object" string="Procesar" class="btn-primary"/>
+                    <button name="action_open_export" type="object" string="Exportar Excel" invisible="not external_job_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done,error"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="provider"/>
+                            <field name="service_url"/>
+                        </group>
+                        <group>
+                            <field name="file_name" invisible="1"/>
+                            <field name="file_data" filename="file_name"/>
+                            <field name="external_job_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="error_message" readonly="1" invisible="not error_message"/>
+                    <notebook>
+                        <page string="Matriz">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="item"/>
+                                    <field name="name_description"/>
+                                    <field name="technical_description"/>
+                                    <field name="quantity"/>
+                                    <field name="sheet_analysis"/>
+                                    <field name="source_1_price"/>
+                                    <field name="source_2_price"/>
+                                    <field name="source_3_price"/>
+                                    <field name="optimistic_cost"/>
+                                    <field name="moderate_cost"/>
+                                    <field name="weighted_unit_cost"/>
+                                    <field name="weighted_total_cost"/>
+                                    <field name="reference_ceiling_unit_price"/>
+                                    <field name="viability_margin"/>
+                                    <field name="source_summary_observations"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Respuesta">
+                            <field name="result_json" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ai_market_matrix_jobs" model="ir.actions.act_window">
+        <field name="name">AI Market Matrix</field>
+        <field name="res_model">ai.market.matrix.job</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

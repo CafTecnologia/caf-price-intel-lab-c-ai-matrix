@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AI Market Matrix">
+  <rect width="64" height="64" rx="8" fill="#163B3D"/>
+  <path d="M14 18h36v6H14zM14 29h36v6H14zM14 40h36v6H14z" fill="#F2C14E"/>
+  <path d="M21 14v36M34 14v36M47 14v36" stroke="#E6F4F1" stroke-width="3" stroke-linecap="round"/>
+</svg>
